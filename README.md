@@ -1,4 +1,58 @@
-# MediSlot Clinic Appointment Booking System
+# MediSlot - Clinic Appointment Booking System
+
+MediSlot allows patients to book and track clinic appointments online while doctors manage visit statuses.
+Frequently read doctor data is cached in memory, and booking reminders are handled asynchronously.
+
+## Tech Stack
+- **Frontend:** React with Vite, React Router, Context API
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB with Mongoose
+- **Auth:** JWT and bcrypt
+- **Performance:** node-cache and Node.js EventEmitter
+
+## Folder Structure
+```text
+/frontend/src
+  /components
+  /pages
+  /context
+/backend
+  /models
+  /routes
+  /middleware
+  /events
+  /listeners
+  seed.js
+  server.js
+```
+
+## API Endpoints
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| POST | `/api/v1/auth/register` | Public | Register a new patient account |
+| POST | `/api/v1/auth/login` | Public | Authenticate user and issue JWT |
+| GET | `/api/v1/doctors` | Public | List all doctors (cached) |
+| PATCH | `/api/v1/doctors/:id` | Doctor | Toggle doctor availability |
+| POST | `/api/v1/appointments` | Patient | Book a new appointment |
+| GET | `/api/v1/appointments/my` | Patient | List logged-in patient appointments |
+| PATCH | `/api/v1/appointments/:id/cancel` | Owner | Cancel a booked appointment |
+| PATCH | `/api/v1/appointments/:id/status` | Doctor | Advance appointment status |
+
+## Business Rules
+- Fee equals the doctor's `consultationFee`, or 80% rounded (`Math.round(fee * 0.8)`) for `video` visits.
+- Allowed time slots (8): `09:00`, `09:30`, `10:00`, `10:30`, `11:00`, `11:30`, `12:00`, `12:30`.
+- A double-booked slot returns `409`.
+- Status moves forward only: `booked` -> `checked-in` -> `in-consultation` -> `completed`.
+- Only a `booked` appointment can be cancelled.
+
+## Test Accounts
+- **Doctor (from `backend/seed.js`):** `doctor@medislot.com` / `doctor123`
+- **Patient:** Patients can register directly from the Login page.
+
+## Environment Variables
+- **Backend (`backend/.env`):** `MONGO_URI`, `JWT_SECRET`, `PORT`
+- **Frontend (`frontend/.env`):** `VITE_API_URL`
+- Copy `.env.example` to `.env` in each folder and never commit the real `.env` file.
 
 ## Backend Run Steps
 ```bash
