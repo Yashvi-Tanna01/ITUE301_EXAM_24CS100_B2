@@ -81,8 +81,9 @@ export default function BookAppointmentPage() {
             <label className="form-label">
               Doctor
               <select value={doctorId} onChange={(e) => setDoctorId(e.target.value)} className="form-input">
+                {/* Disable unavailable doctors in the dropdown */}
                 {doctors.map((doc) => (
-                  <option key={doc._id} value={doc._id}>
+                  <option key={doc._id} value={doc._id} disabled={!doc.isAvailable}>
                     {doc.name} ({doc.specialization}) - ₹{doc.consultationFee} {doc.isAvailable ? '' : '(Unavailable)'}
                   </option>
                 ))}
