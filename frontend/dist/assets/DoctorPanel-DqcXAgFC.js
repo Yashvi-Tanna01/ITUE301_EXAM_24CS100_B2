@@ -1,0 +1,1 @@
+import{j as e}from"./index-Bd0yjgEC.js";function a(){return e.jsx("div",{className:"container",children:e.jsxs("div",{className:"card",children:[e.jsx("h2",{children:"🩺 Doctor Panel"}),e.jsx("div",{className:"dashed-box",children:"Appointment status updates will appear here."})]})})}export{a as default};
